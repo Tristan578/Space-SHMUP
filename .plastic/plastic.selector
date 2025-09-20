@@ -1,0 +1,4 @@
+repository "Space SHMUP/Space SHMUP@2474297102755@cloud"
+  path "/"
+    br "/main"
+    co "/main"
