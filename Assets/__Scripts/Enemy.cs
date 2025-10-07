@@ -1,19 +1,27 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine.Scripting.APIUpdating;
 
+/// <summary>
+/// Base enemy class with health, movement, and scoring.
+/// Requires BoundsCheck component for screen boundary detection.
+/// </summary>
 [RequireComponent(typeof(BoundsCheck))]
 public class Enemy : MonoBehaviour
 {
-    [Header("Inscribed")]
-    public float speed = 10f; // movement speed is 10m/s
-    public float fireRate = 0.3f; // Seconds/shot (unused)
-    public float health = 10; // Damage needed to destroy this enemy
-    public int score = 100; // Points earned for destroying this enemy
+    [Header("Enemy Properties")]
+    [Tooltip("Movement speed in units per second")]
+    public float speed = 10f;
+    [Tooltip("Fire rate in seconds per shot (unused in base class)")]
+    public float fireRate = 0.3f;
+    [Tooltip("Health points - damage required to destroy enemy")]
+    public float health = 10;
+    [Tooltip("Score points awarded when destroyed")]
+    public int score = 100;
+    [Tooltip("Chance to drop power-up when destroyed (0-1)")]
+    public float powerUpDropChance = 1f;
 
-    private BoundsCheck bndCheck;
-    void Awake()
+    protected bool calledShipDestroyed = false;
+    protected BoundsCheck bndCheck;
+    protected virtual void Awake()
     {
         bndCheck = GetComponent<BoundsCheck>();
     }
@@ -44,7 +52,7 @@ public class Enemy : MonoBehaviour
         pos = tempPos;
     }
 
-    private void OnCollisionEnter(Collision coll)
+    /*private void OnCollisionEnter(Collision coll)
     {
         GameObject otherGO = coll.gameObject;
         if (otherGO.GetComponent<ProjectileHero>() != null)
@@ -55,5 +63,107 @@ public class Enemy : MonoBehaviour
         {
             Debug.Log("Enemy hit by non-projectilehero: " + otherGO.name);
         }
+    }*/
+
+    private void OnTriggerEnter(Collider other)
+    {
+        GameObject otherGO = other.gameObject;
+
+        // Check for laser projectiles (trigger-based)
+        ProjectileHero p = otherGO.GetComponent<ProjectileHero>();
+        if (p != null && p.type == eWeaponType.laser)
+        {
+            if (bndCheck.isOnScreen)
+            {
+                // Apply initial damage
+                health -= Main.GET_WEAPON_DEFINITION(p.type).damageOnHit;
+
+                // Add this enemy to laser's hit list for continuous DOT
+                p.AddHitEnemy(this);
+
+                // Check if enemy destroyed
+                if (health <= 0)
+                {
+                    if (!calledShipDestroyed)
+                    {
+                        calledShipDestroyed = true;
+                        Main.SHIP_DESTROYED(this);
+                    }
+                    // Create explosion effect before destroying
+                    CreateExplosionEffect();
+                    Destroy(this.gameObject);
+                }
+            }
+        }
+    }
+
+    private void OnCollisionEnter(Collision coll)
+    {
+        GameObject otherGO = coll.gameObject;
+
+        // Check for collisions with ProjectileHero (non-laser only)
+        ProjectileHero p = otherGO.GetComponent<ProjectileHero>();
+        if (p != null)
+        {
+            // Lasers use triggers, not collisions
+            if (p.type == eWeaponType.laser)
+            {
+                return; // Ignore - handled by OnTriggerEnter
+            }
+
+            // Only damage this Enemy if it's on screen
+            if (bndCheck.isOnScreen)
+            {
+                // Get the damage amount from the Main WEAP_DICT
+                health -= Main.GET_WEAPON_DEFINITION(p.type).damageOnHit;
+                // Destroy the projectile
+                Destroy(otherGO);
+
+                if (health <= 0)
+                {
+                    if (!calledShipDestroyed)
+                    {
+                        // Tell the Main singleton that this ship was destroyed
+                        calledShipDestroyed = true;
+                        Main.SHIP_DESTROYED(this);
+                    }
+                    // Create explosion effect before destroying
+                    CreateExplosionEffect();
+                    Destroy(this.gameObject);
+                }
+            }
+            else
+            {
+                // Off screen, just destroy the projectile
+                Destroy(otherGO);
+            }
+        }
+
+        // Check for collisions with shield projectiles (ProjectileShield handles its own damage logic)
+        ProjectileShield shieldProj = otherGO.GetComponent<ProjectileShield>();
+        if (shieldProj != null)
+        {
+            // Shield projectile handles the damage/destruction logic itself
+            // We don't need to do anything here - just let the collision happen
+            Debug.Log($"[Enemy] Collision with shield projectile detected on {gameObject.name}");
+        }
+    }
+
+    protected void CreateExplosionEffect()
+    {
+        // Get the size of this enemy based on its renderer bounds
+        Renderer rend = GetComponentInChildren<Renderer>();
+        float explosionSize = 1.5f; // Default minimum size
+
+        if (rend != null)
+        {
+            // Use the largest dimension of the bounds
+            float rendererSize = Mathf.Max(rend.bounds.size.x, rend.bounds.size.y, rend.bounds.size.z);
+            // Ensure minimum visible explosion size (renderer bounds can be very small due to scale)
+            explosionSize = Mathf.Max(rendererSize, 1.5f);
+        }
+
+        // Create explosion at this enemy's position with enemy reference for audio
+        Explosion.CreateExplosion(transform.position, explosionSize, this);
     }
 }

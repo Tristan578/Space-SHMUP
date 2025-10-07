@@ -150,6 +150,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df95d7e74f6b5e441a8679f183fece70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  speed: 40
+  spinSpeed: 360
+  _type: 0
 --- !u!114 &8891332841499735102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,7 +167,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boundsType: 2
   radius: 1
-  keepOnScreen: 1
+  keepOnScreen: 0
   screenLocs: 0
   camWidth: 0
   camHeight: 0

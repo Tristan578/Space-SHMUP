@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662b330448bac0b47b6fac9e59d72ee0, type: 3}
+  m_Name: Level_9
+  m_EditorClassIdentifier: 
+  levelNumber: 9
+  levelName: Endgame
+  objective: Destroy 120 enemies
+  enemy0Percent: 10
+  enemy1Percent: 20
+  enemy2Percent: 35
+  enemy3Percent: 35
+  enemy4Percent: 0
+  spawnDelay: 0.4
+  enemiesPerWave: 3
+  totalEnemies: 150
+  powerUpDropChance: 0.08
+  enemyHealthMultiplier: 1.8
+  enemySpeedMultiplier: 2.2
+  enemiesRequiredToKill: 120
+  scoreThreshold: 0
+  timeLimit: 0
+  startingShieldLevel: 1
+  availablePowerUps: 040000000500000006000000070000000800000009000000
+  nextLevel: {fileID: 11400000, guid: 91e77abfe24099141b75c82922ac466a, type: 2}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662b330448bac0b47b6fac9e59d72ee0, type: 3}
+  m_Name: Level_6
+  m_EditorClassIdentifier: 
+  levelNumber: 6
+  levelName: Guardian - BOSS
+  objective: Defeat the Guardian
+  enemy0Percent: 0
+  enemy1Percent: 0
+  enemy2Percent: 0
+  enemy3Percent: 0
+  enemy4Percent: 100
+  spawnDelay: 2
+  enemiesPerWave: 3
+  totalEnemies: 25
+  powerUpDropChance: 0.25
+  enemyHealthMultiplier: 1.5
+  enemySpeedMultiplier: 1.75
+  enemiesRequiredToKill: 1
+  bossesRequiredToKill: 1
+  scoreThreshold: 0
+  timeLimit: 0
+  sideObjectiveDescription: Complete the level without taking damage
+  sideObjectiveType: 1
+  sideObjectiveValue: 0
+  sideObjectiveCompleted: 0
+  startingShieldLevel: 4
+  availablePowerUps: 0200000003000000040000000500000006000000
+  nextLevel: {fileID: 11400000, guid: 156e3dccc9fccc1408c008ba86fe229d, type: 2}

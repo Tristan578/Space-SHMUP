@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662b330448bac0b47b6fac9e59d72ee0, type: 3}
+  m_Name: Level_2
+  m_EditorClassIdentifier: 
+  levelNumber: 2
+  levelName: Wave Riders
+  objective: Destroy 30 enemies
+  enemy0Percent: 70
+  enemy1Percent: 30
+  enemy2Percent: 0
+  enemy3Percent: 0
+  enemy4Percent: 0
+  spawnDelay: 1.5
+  enemiesPerWave: 3
+  totalEnemies: 40
+  powerUpDropChance: 0.25
+  enemyHealthMultiplier: 1.1
+  enemySpeedMultiplier: 1.15
+  enemiesRequiredToKill: 30
+  scoreThreshold: 0
+  timeLimit: 0
+  startingShieldLevel: 4
+  availablePowerUps: 010000000200000006000000
+  nextLevel: {fileID: 11400000, guid: 4dab48ce35a098843bced56851731969, type: 2}

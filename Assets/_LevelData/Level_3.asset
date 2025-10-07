@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662b330448bac0b47b6fac9e59d72ee0, type: 3}
+  m_Name: Level_3
+  m_EditorClassIdentifier: 
+  levelNumber: 3
+  levelName: Evasive Maneuvers
+  objective: Destroy 40 enemies
+  enemy0Percent: 40
+  enemy1Percent: 40
+  enemy2Percent: 20
+  enemy3Percent: 0
+  enemy4Percent: 0
+  spawnDelay: 1.2
+  enemiesPerWave: 3
+  totalEnemies: 50
+  powerUpDropChance: 0.2
+  enemyHealthMultiplier: 1.2
+  enemySpeedMultiplier: 1.3
+  enemiesRequiredToKill: 40
+  scoreThreshold: 0
+  timeLimit: 0
+  startingShieldLevel: 3
+  availablePowerUps: 01000000020000000300000006000000
+  nextLevel: {fileID: 11400000, guid: 5fabf62edd2955442b7371d097bfd6a8, type: 2}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662b330448bac0b47b6fac9e59d72ee0, type: 3}
+  m_Name: Level_7
+  m_EditorClassIdentifier: 
+  levelNumber: 7
+  levelName: Onslaught
+  objective: Destroy 80 enemies
+  enemy0Percent: 25
+  enemy1Percent: 25
+  enemy2Percent: 25
+  enemy3Percent: 25
+  enemy4Percent: 0
+  spawnDelay: 0.6
+  enemiesPerWave: 3
+  totalEnemies: 100
+  powerUpDropChance: 0.12
+  enemyHealthMultiplier: 1.6
+  enemySpeedMultiplier: 1.9
+  enemiesRequiredToKill: 80
+  scoreThreshold: 0
+  timeLimit: 0
+  startingShieldLevel: 2
+  availablePowerUps: 0200000003000000040000000500000006000000070000000800000009000000
+  nextLevel: {fileID: 11400000, guid: 886ebf97877260341918d7c2e86a56fe, type: 2}

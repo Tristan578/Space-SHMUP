@@ -100,3 +100,10 @@ fmod_editor.log
 !ProjectSettings/
 !Packages/manifest.json
 !Packages/packages-lock.json
+
+# Claude Code configuration and generated files
+*.md
+!README.md
+.claude/
+.claude.json
+CLAUDE*.md
